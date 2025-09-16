@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Career Advisor</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; background-color: #f2f2f2; }
+        .container { background-color: #fff; padding: 20px; border-radius: 8px; max-width: 800px; margin: auto; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+        input[type=text] { width: 100%; padding: 10px; margin: 10px 0; border-radius: 4px; border: 1px solid #ccc; }
+        input[type=submit] { padding: 10px 20px; border: none; border-radius: 4px; background-color: #4CAF50; color: white; cursor: pointer; }
+        input[type=submit]:hover { background-color: #45a049; }
+        .career-card { background-color: #f9f9f9; padding: 15px; margin: 15px 0; border-radius: 6px; }
+        .career-card h3 { margin: 0; }
+        .matched-skills { font-style: italic; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Enter Your Skills</h2>
+        <form method="POST">
+            <input type="text" name="skills" placeholder="E.g., Python, Chess, Leadership" required>
+            <input type="submit" value="Submit">
+        </form>
+
+        {% if user_skills %}
+            <h3>Your Entered Skills: {{ user_skills | join(', ') }}</h3>
+        {% endif %}
+
+        {% if recommendations %}
+            <h2>Career Recommendations:</h2>
+            {% for rec in recommendations %}
+                <div class="career-card">
+                    <h3>{{ rec.career }} ({{ rec.match_percent }}% match)</h3>
+                    <p class="matched-skills">Matched Skills: {{ rec.matched_skills | join(', ') }}</p>
+                    <p><strong>Advice:</strong> {{ rec.advice }}</p>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+</body>
+</html>
